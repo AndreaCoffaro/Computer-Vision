@@ -2,12 +2,12 @@
 
 Three university assignments exploring image registration and aerial scene classification, from classical image processing to deep learning.
 
-| Assignment | Approach |
-| --- | --- |
-| 1 | Rigid image registration using mutual information and numerical optimization |
-| 2 | Bag of Visual Words, visual vocabulary construction with MiniBatchKMeans, and SVM classification |
-| 3 | Custom residual CNN, supervised pretraining on AID and transfer learning on UC Merced |
+| Project | Approach | Recorded result |
+| --- | --- | --- |
+| [Image registration](01-image-registration/) | Mutual information and rigid transformations | Alignment and convergence plots |
+| [Bag of visual words](02-bag-of-visual-words/) | SIFT, K-means, RBF SVM and random forest | 73.52% accuracy (3-fold cross-validation, best configuration) |
+| [Residual CNN](03-residual-cnn/) | AID pretraining and UC Merced fine-tuning | 90.79% test accuracy, 90.80% macro F1 |
 
-The repository includes selected implementation modules and detailed Italian technical notes. It is a code showcase rather than a complete runnable distribution: configuration, feature extraction, training entry points and datasets are not included in the supplied archive.
+Each folder contains the original Python implementation, dependencies and instructions. Results are from the original experiments, not a new benchmark. The evaluation protocols differ, so the two classification scores are not directly comparable.
 
-**Tools:** Python, NumPy, OpenCV, SciPy, scikit-learn, TensorFlow/Keras.
+Datasets and trained weights are not distributed here. See the individual READMEs for the expected input layout. Use a separate virtual environment for each assignment.
