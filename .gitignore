@@ -15,3 +15,7 @@ img_predict/
 *.h5
 *.pth
 *.pt
+
+# Dataset locali
+**/data/
+**/DATASET/

@@ -1,27 +1,45 @@
-# Image registration using mutual information
+# Registrazione delle immagini
 
-Estimate a rigid transformation (rotation and translation) between a reference and a moving image by maximizing mutual information. The implementation uses OpenCV, NumPy and SciPy, with Powell optimization, optional blurring and multistart initialization. The dataset workflow compares estimated parameters against ground truth; the custom workflow handles an arbitrary pair of equally sized images.
+## Descrizione
 
-## Setup
+Progetto universitario dedicato alla registrazione
+di immagini mediante mutua informazione e
+trasformazioni geometriche rigide.
 
-From this project's directory:
+L'obiettivo consiste nell'allineare immagini di riferimento
+e immagini trasformate, stimando i parametri di rotazione
+e traslazione.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+## Metodologia
 
-## Run
+- Caricamento delle coppie di immagini.
+- Calcolo della mutua informazione.
+- Stima dei parametri geometrici.
+- Ottimizzazione dei parametri.
+- Confronto con il ground truth.
+- Valutazione delle prestazioni.
 
-For your own images, place `reference.png` and `moving.png` in `custom/`, then run:
+## Dataset
 
-```bash
-python main_custom.py
-```
+Il codice richiede la seguente struttura:
 
-For the original dataset, restore `DATASET/GT.csv` and the `DATASET/val/` and `DATASET/test/` pair directories from the course data, preserving the original filenames (`*_R.png` and `*_T.png`). Run `python main.py` from this folder. `tuning.py` contains the parameter tuning workflow.
+    DATASET/
+        GT.csv
+        val/
+        test/
 
-## Results
+Le coppie devono mantenere i nomi originali,
+con suffissi _R.png e _T.png.
 
-The original mutual-information histograms and convergence plots are in [output](output/). Source images and derived alignment images are omitted because redistribution rights were not verified.
+## Installazione
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+## Esecuzione
+
+    python main.py
+
+Il file tuning.py contiene la procedura
+di ottimizzazione dei parametri.

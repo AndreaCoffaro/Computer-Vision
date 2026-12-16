@@ -1,13 +1,38 @@
 # Computer Vision
 
-Three university assignments exploring image registration and aerial scene classification, from classical image processing to deep learning.
+Raccolta di tre progetti universitari dedicati
+all'elaborazione delle immagini e alla classificazione
+di scene aeree.
 
-| Project | Approach | Recorded result |
-| --- | --- | --- |
-| [Image registration](01-image-registration/) | Mutual information and rigid transformations | Alignment and convergence plots |
-| [Bag of visual words](02-bag-of-visual-words/) | SIFT, K-means, RBF SVM and random forest | 73.52% accuracy (3-fold cross-validation, best configuration) |
-| [Residual CNN](03-residual-cnn/) | AID pretraining and UC Merced fine-tuning | 90.79% test accuracy, 90.80% macro F1 |
+## Progetti
 
-Each folder contains the original Python implementation, dependencies and instructions. Results are from the original experiments, not a new benchmark. The evaluation protocols differ, so the two classification scores are not directly comparable.
+| Progetto | Metodologia | Risultati |
+|---|---|---|
+| [Registrazione delle immagini](01-image-registration/) | Mutua informazione e trasformazioni rigide | Allineamento e analisi della convergenza |
+| [Bag of Visual Words](02-bag-of-visual-words/) | SIFT, K-means, SVM e Random Forest | Accuratezza 73,52% |
+| [CNN residuale](03-residual-cnn/) | Pre-addestramento su AID e fine-tuning su UC Merced | Accuratezza 90,79%, Macro-F1 90,80% |
 
-Datasets and trained weights are not distributed here. See the individual READMEs for the expected input layout. Use a separate virtual environment for each assignment.
+## Tecnologie
+
+Python, OpenCV, NumPy, Scikit-learn, TensorFlow, Keras.
+
+## Organizzazione
+
+Ogni progetto dispone di codice sorgente, dipendenze
+e istruzioni specifiche per l'esecuzione.
+
+## Risultati sperimentali
+
+I risultati riportati provengono dagli esperimenti originali.
+I differenti protocolli di valutazione non consentono
+un confronto diretto tra le accuratezze dei due classificatori.
+
+## Installazione
+
+Utilizzare un ambiente virtuale separato per ciascun progetto
+e installare le dipendenze mediante:
+
+    pip install -r requirements.txt
+
+Consultare i README delle singole cartelle per la configurazione
+dei dataset e le istruzioni di esecuzione.

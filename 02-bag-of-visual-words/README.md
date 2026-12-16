@@ -1,37 +1,46 @@
-# Bag of visual words for aerial scene classification
+# Bag of Visual Words
 
-SIFT descriptors from AID are clustered into visual vocabularies of 50, 100 and 500 words. L2-normalized histograms are used to compare RBF SVM and random forest on the 21 UC Merced classes with three-fold cross-validation.
+## Descrizione
 
-## Setup
+Progetto universitario dedicato alla classificazione
+di immagini aeree mediante descrittori locali
+e vocabolari visuali.
 
-From this project's directory:
+## Metodologia
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+- Estrazione dei descrittori SIFT.
+- Costruzione del vocabolario mediante K-means.
+- Confronto di vocabolari da 50, 100 e 500 parole.
+- Costruzione degli istogrammi visuali.
+- Normalizzazione L2.
+- Classificazione mediante SVM con kernel RBF e Random Forest.
+- Cross-validation a tre fold.
 
-## Data and execution
+## Dataset
 
-Obtain the AID (Aerial Image Dataset) and UC Merced Land Use datasets from their respective providers and arrange them as follows:
+- AID: costruzione del vocabolario visuale.
+- UC Merced Land Use: addestramento e valutazione.
 
-```text
-data/
-  AID/
-  UC_Merced_Land_Use/
-```
+Struttura richiesta:
 
-See `src/config.py` and `src/dataset.py` for dataset conventions. Run:
+    data/
+        AID/
+        UC_Merced_Land_Use/
 
-```bash
-python main.py
-```
+## Risultati
 
-After training, place your own images in `img_predict/` and run `python predict.py`. Trained models are generated locally and are not included.
+La migliore configurazione sperimentale ha raggiunto
+un'accuratezza del 73,52%.
 
-## Results
+- [Metriche](results/metrics.csv)
+- [Matrice di confusione](results/confusion_matrix.png)
 
-The best recorded configuration is RBF SVM with 500 visual words: accuracy 73.52%, macro F1 73.37%.
+## Installazione
 
-See [metrics](results/metrics.csv) and the [confusion matrix](results/confusion_matrix.png) for the original experiment.
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+## Esecuzione
+
+    python main.py
